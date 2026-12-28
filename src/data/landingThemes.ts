@@ -1,10 +1,11 @@
 export interface LandingTheme {
-	id: "emerald" | "amber" | "paper" | "neon";
+	id: "sg" | "ngnl" | "rc" | "ab";
 	shortLabel: string;
 	name: string;
 	code: string;
 	metric: string;
 	titlePrimary: string;
+	titlePrefix: string;
 	titleAccent: string;
 	titleSuffix: string;
 	lead: string;
@@ -14,65 +15,72 @@ export interface LandingTheme {
 	lightMode: boolean;
 }
 
+// Visual reference: https://www.drleaves.icu/ (Divergence).
+export const DEFAULT_THEME: LandingTheme = {
+	id: "rc",
+	shortLabel: "RC",
+	name: "Re:Creators",
+	code: "CREATOR LAYER",
+	metric: "1.130205",
+	titlePrimary: "被创造之物,",
+	titlePrefix: "也在",
+	titleAccent: "注视",
+	titleSuffix: "创造者。",
+	lead: "把想法落笔成形:工具与文字的稿纸。",
+	bg: "#f3f4f7",
+	accent: "#2b5cff",
+	inks: ["#2b5cff", "#0b1a4d", "#38bdf8", "#6d28d9"],
+	lightMode: true,
+};
+
 export const LANDING_THEMES: LandingTheme[] = [
 	{
-		id: "emerald",
-		shortLabel: "EM",
-		name: "翡翠暗夜",
-		code: "LAB 01 · AGENT ENGINEERING",
-		metric: "SYSTEMS · 2026",
-		titlePrimary: "构建可控的",
-		titleAccent: "AI 应用与 Agent",
+		id: "sg",
+		shortLabel: "SG",
+		name: "Steins;Gate",
+		code: "WORLDLINE α",
+		metric: "1.048596",
+		titlePrimary: "穿越无数世界线,",
+		titlePrefix: "也要",
+		titleAccent: "拯救你",
 		titleSuffix: "。",
-		lead: "项目 · 复盘 · 真实边界下的工程实践。",
-		bg: "#070d0b",
-		accent: "#10b981",
-		inks: ["#10b981", "#34d399", "#0ea5e9", "#6ee7b7"],
+		lead: "工具 · 记录 · 一些尚未收束的东西。",
+		bg: "#0a0908",
+		accent: "#ff9a3c",
+		inks: ["#ff8a2a", "#ffcf8a", "#c2410c", "#ff5a1f"],
 		lightMode: false,
 	},
 	{
-		id: "amber",
-		shortLabel: "AM",
-		name: "琥珀微光",
-		code: "LAB 02 · RUNTIME & EVAL",
-		metric: "TRACE · VERIFY",
-		titlePrimary: "把模糊的智能，做成",
-		titleAccent: "可核验",
-		titleSuffix: "的系统。",
-		lead: "RAG · 权限边界 · 模型评测与对照实验。",
-		bg: "#0c0907",
-		accent: "#f59e0b",
-		inks: ["#f59e0b", "#fb923c", "#ea580c", "#fde68a"],
+		id: "ngnl",
+		shortLabel: "NG",
+		name: "No Game No Life",
+		code: "BLANK 『　』",
+		metric: "0.000000",
+		titlePrimary: "即使软弱如人类,",
+		titlePrefix: "也敢与",
+		titleAccent: "神明",
+		titleSuffix: "游戏。",
+		lead: "这里的一切都是游戏 —— 包括这个网站。",
+		bg: "#0c0916",
+		accent: "#ff4fb3",
+		inks: ["#ff4fb3", "#47e5ff", "#8b5cf6", "#f9a8ff"],
 		lightMode: false,
 	},
+	DEFAULT_THEME,
 	{
-		id: "paper",
-		shortLabel: "IN",
-		name: "宣纸水墨",
-		code: "LAB 03 · FIELD NOTES",
-		metric: "INK · ARCHIVE",
-		titlePrimary: "用代码与记录，沉淀",
-		titleAccent: "每一次落地",
-		titleSuffix: "。",
-		lead: "从架构草图到上线验收的完整工程笔记。",
-		bg: "#f3f4f6",
-		accent: "#2563eb",
-		inks: ["#2563eb", "#0d9488", "#4f46e5", "#0284c7"],
-		lightMode: true,
-	},
-	{
-		id: "neon",
-		shortLabel: "NE",
-		name: "午夜霓虹",
-		code: "LAB 04 · FULL-STACK LAB",
-		metric: "BUILD · SHIP",
-		titlePrimary: "让想法快速成形，保持",
-		titleAccent: "清晰的边界",
-		titleSuffix: "。",
-		lead: "舆情监测 · 治理平台 · 零依赖 Agent 实验。",
-		bg: "#090814",
-		accent: "#ec4899",
-		inks: ["#ec4899", "#38bdf8", "#8b5cf6", "#a78bfa"],
+		id: "ab",
+		shortLabel: "AB",
+		name: "Angel Beats!",
+		code: "AFTERLIFE · SSS",
+		metric: "0.337187",
+		titlePrimary: "总有一天",
+		titlePrefix: "人会变成生活在回忆中的",
+		titleAccent: "孤独者",
+		titleSuffix: "",
+		lead: "工具 · 记录 · 以及今天也没有异常的日常。",
+		bg: "#17111f",
+		accent: "#ff7a59",
+		inks: ["#ff7a59", "#ffd36b", "#c026d3", "#fb7185"],
 		lightMode: false,
 	},
 ];

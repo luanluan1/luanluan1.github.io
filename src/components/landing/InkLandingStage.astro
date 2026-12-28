@@ -1,5 +1,5 @@
 ---
-import { LANDING_THEMES } from "@/data/landingThemes";
+import { DEFAULT_THEME, LANDING_THEMES } from "@/data/landingThemes";
 import { url } from "@/utils/url-utils";
 
 interface Props {
@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { mode } = Astro.props;
-const initialTheme = LANDING_THEMES[0];
+const initialTheme = DEFAULT_THEME;
 const homeUrl = url("/");
 const projectsUrl = url("/projects/");
 const archiveUrl = url("/archive/");
@@ -29,7 +29,7 @@ const isSplash = mode === "splash";
 
 	<div class="ink-corner ink-tl">
 		<span class="ink-diamond" aria-hidden="true">◇</span>
-		<span>LUANLUAN1</span>
+		<span>DIVERGENCE</span>
 	</div>
 
 	<div
@@ -39,13 +39,13 @@ const isSplash = mode === "splash";
 		aria-label="入口配色主题"
 	>
 		{
-			LANDING_THEMES.map((theme, index) => (
+			LANDING_THEMES.map((theme) => (
 				<button
 					type="button"
 					data-theme-btn={theme.id}
 					title={theme.name}
 					aria-label={`切换到${theme.name}配色`}
-					aria-pressed={index === 0 ? "true" : "false"}
+					aria-pressed={theme.id === initialTheme.id ? "true" : "false"}
 				>
 					{theme.shortLabel}
 				</button>
@@ -62,7 +62,7 @@ const isSplash = mode === "splash";
 				</p>
 				<h1 class="ink-heading" data-ink-title>
 					{initialTheme.titlePrimary}<br />
-					<span>{initialTheme.titleAccent}</span>{initialTheme.titleSuffix}
+					{initialTheme.titlePrefix}<span>{initialTheme.titleAccent}</span>{initialTheme.titleSuffix}
 				</h1>
 				<p class="ink-lead" data-ink-lead>{initialTheme.lead}</p>
 
@@ -92,34 +92,11 @@ const isSplash = mode === "splash";
 
 					<a
 						class="ink-second"
-						href={projectsUrl}
-						data-ink-nav
-						data-no-swup
-					>
-						<span>查看项目</span>
-						<svg
-							width="17"
-							height="17"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<path d="M5 12h14" />
-							<path d="m12 5 7 7-7 7" />
-						</svg>
-					</a>
-
-					<a
-						class="ink-second"
 						href={archiveUrl}
 						data-ink-nav
 						data-no-swup
 					>
-						<span>读读文章</span>
+						<span>读读记录</span>
 						<svg
 							width="17"
 							height="17"
@@ -145,7 +122,7 @@ const isSplash = mode === "splash";
 				</p>
 				<h2 class="ink-heading" data-ink-title>
 					{initialTheme.titlePrimary}<br />
-					<span>{initialTheme.titleAccent}</span>{initialTheme.titleSuffix}
+					{initialTheme.titlePrefix}<span>{initialTheme.titleAccent}</span>{initialTheme.titleSuffix}
 				</h2>
 				<p class="ink-lead" data-ink-lead>{initialTheme.lead}</p>
 
@@ -174,32 +151,10 @@ const isSplash = mode === "splash";
 
 					<a
 						class="ink-second"
-						href={projectsUrl}
-						data-ink-nav
-					>
-						<span>查看项目</span>
-						<svg
-							width="17"
-							height="17"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<path d="M5 12h14" />
-							<path d="m12 5 7 7-7 7" />
-						</svg>
-					</a>
-
-					<a
-						class="ink-second"
 						href={archiveUrl}
 						data-ink-nav
 					>
-						<span>读读文章</span>
+						<span>读读记录</span>
 						<svg
 							width="17"
 							height="17"
@@ -221,17 +176,17 @@ const isSplash = mode === "splash";
 	}
 
 	<div class="ink-corner ink-bl">
-		<span>CZC · </span>
+		<span>DIVERGENCE </span>
 		<span class="ink-val" data-ink-metric>{initialTheme.metric}</span>
 	</div>
 
-	<div class="ink-corner ink-br" aria-hidden="true">
-		滑动或点击画布 · 右上角切换配色
-	</div>
+	<a class="ink-corner ink-br" href={projectsUrl} data-ink-nav data-no-swup>
+		LUANLUAN1 · 查看项目 ↗
+	</a>
 </div>
 
 <script>
-	import { LANDING_THEMES, type LandingTheme } from "@/data/landingThemes";
+	import { DEFAULT_THEME, LANDING_THEMES, type LandingTheme } from "@/data/landingThemes";
 	import {
 		createInkFluid,
 		hexToRgb,
@@ -240,7 +195,6 @@ const isSplash = mode === "splash";
 	} from "@/scripts/ink-fluid";
 
 	const ENTERED_KEY = "luanluan1_entered";
-	const THEME_KEY = "luanluan1_ink_theme";
 
 	interface SwupLike {
 		hooks?: {
@@ -352,20 +306,8 @@ const isSplash = mode === "splash";
 			container.classList.add("ink-no-gl");
 		}
 
-		let currentTheme: LandingTheme = LANDING_THEMES[0];
+		let currentTheme: LandingTheme = DEFAULT_THEME;
 		let currentInks: RgbColor[] = [];
-
-		function pickInitialTheme(): LandingTheme {
-			let prevId: string | null = null;
-			try {
-				prevId = localStorage.getItem(THEME_KEY);
-			} catch {
-				// ignore storage errors
-			}
-			const pool = LANDING_THEMES.filter((item) => item.id !== prevId);
-			const list = pool.length > 0 ? pool : LANDING_THEMES;
-			return list[Math.floor(Math.random() * list.length)];
-		}
 
 		function applyTheme(theme: LandingTheme, shouldBurst: boolean) {
 			currentTheme = theme;
@@ -373,16 +315,11 @@ const isSplash = mode === "splash";
 			container.style.setProperty("--ink-bg", theme.bg);
 			container.style.setProperty("--ink-accent", theme.accent);
 
-			try {
-				localStorage.setItem(THEME_KEY, theme.id);
-			} catch {
-				// ignore storage errors
-			}
-
 			if (titleEl) {
 				titleEl.replaceChildren();
 				titleEl.append(document.createTextNode(theme.titlePrimary));
 				titleEl.append(document.createElement("br"));
+				titleEl.append(theme.titlePrefix);
 				const accentSpan = document.createElement("span");
 				accentSpan.textContent = theme.titleAccent;
 				titleEl.append(accentSpan);
@@ -432,7 +369,7 @@ const isSplash = mode === "splash";
 			);
 		}
 
-		applyTheme(pickInitialTheme(), true);
+		applyTheme(DEFAULT_THEME, false);
 
 		let lastX: number | null = null;
 		let lastY: number | null = null;
@@ -440,9 +377,9 @@ const isSplash = mode === "splash";
 
 		const nextInk = (): RgbColor => {
 			if (currentInks.length === 0) return [0.1, 0.75, 0.55];
-			const step = currentInks.length * 36;
+			const step = currentInks.length * 40;
 			hueCursor = (hueCursor + 1) % step;
-			return currentInks[Math.floor(hueCursor / 36) % currentInks.length];
+			return currentInks[Math.floor(hueCursor / 40) % currentInks.length];
 		};
 
 		container.addEventListener(
@@ -686,11 +623,12 @@ const isSplash = mode === "splash";
 		width: 100%;
 		height: 100%;
 		overflow: hidden;
-		background: var(--ink-bg, #070d0b);
+		background: var(--ink-bg, #f3f4f7);
 		touch-action: none;
 		user-select: none;
+		line-height: 1.7;
 		font-family:
-			"Inter",
+			"Segoe UI",
 			"PingFang SC",
 			"Microsoft YaHei",
 			system-ui,
@@ -722,7 +660,7 @@ const isSplash = mode === "splash";
 				color-mix(in srgb, var(--ink-accent, #10b981) 20%, transparent),
 				transparent 68%
 			),
-			var(--ink-bg, #070d0b);
+			var(--ink-bg, #f3f4f7);
 	}
 
 	/* White foreground with difference blend auto-inverts cleanly against dark or light fluid */
@@ -739,8 +677,9 @@ const isSplash = mode === "splash";
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: 64px clamp(22px, 7.5vw, 128px);
-		gap: 24px;
+		box-sizing: border-box;
+		padding: 0 clamp(20px, 14.6vw, 340px);
+		gap: 26px;
 	}
 
 	.ink-stage a,
@@ -750,9 +689,9 @@ const isSplash = mode === "splash";
 
 	.ink-eyebrow {
 		margin: 0;
-		font: 500 11px / 1.2 "JetBrains Mono", Consolas, ui-monospace, monospace;
-		letter-spacing: 0.28em;
-		opacity: 0.78;
+		font: 400 11px / 1 "JetBrains Mono", Consolas, ui-monospace, monospace;
+		letter-spacing: 0.32em;
+		opacity: 0.7;
 		display: flex;
 		align-items: center;
 		gap: 12px;
@@ -767,8 +706,8 @@ const isSplash = mode === "splash";
 
 	.ink-stage .ink-heading {
 		margin: 0;
-		font-size: clamp(32px, 6vw, 76px);
-		line-height: 1.14;
+		font-size: clamp(30px, 6.2vw, 78px);
+		line-height: 1.12;
 		font-weight: 300;
 		letter-spacing: 0.02em;
 		color: #ffffff;
@@ -780,8 +719,8 @@ const isSplash = mode === "splash";
 
 	.ink-lead {
 		margin: 0;
-		opacity: 0.78;
-		font-size: clamp(14px, 1.4vw, 16px);
+		opacity: 0.7;
+		font-size: 15px;
 		line-height: 1.7;
 		letter-spacing: 0.08em;
 		max-width: 34em;
@@ -799,13 +738,15 @@ const isSplash = mode === "splash";
 		display: inline-flex;
 		align-items: center;
 		gap: 10px;
-		padding: 13px 28px;
+		padding: 13px 26px;
 		border: 0;
 		background: #ffffff;
 		color: #000000;
 		font-size: 14px;
-		font-weight: 600;
-		letter-spacing: 0.14em;
+		font-family: inherit;
+		line-height: 1.7;
+		font-weight: 400;
+		letter-spacing: 0.12em;
 		text-decoration: none;
 		cursor: pointer;
 		transition:
@@ -859,7 +800,7 @@ const isSplash = mode === "splash";
 
 	.ink-tl {
 		top: 24px;
-		left: clamp(22px, 7.5vw, 128px);
+		left: clamp(20px, 7vw, 120px);
 		font-size: 12px;
 		font-weight: 600;
 		letter-spacing: 0.3em;
@@ -888,9 +829,9 @@ const isSplash = mode === "splash";
 		border: 0;
 		color: #ffffff;
 		opacity: 0.65;
-		padding: 6px 11px;
-		font: 600 11px / 1 "JetBrains Mono", Consolas, ui-monospace, monospace;
-		letter-spacing: 0.14em;
+		padding: 4px 9px;
+		font: 400 11px / 1.6 "JetBrains Mono", Consolas, ui-monospace, monospace;
+		letter-spacing: 0.08em;
 		cursor: pointer;
 		transition:
 			opacity 0.2s ease,
@@ -914,21 +855,23 @@ const isSplash = mode === "splash";
 
 	.ink-bl {
 		bottom: 24px;
-		left: clamp(22px, 7.5vw, 128px);
+		left: clamp(20px, 7vw, 120px);
 		opacity: 0.72;
 	}
 
 	.ink-bl .ink-val {
-		font-size: 12px;
+		font-size: 13px;
 	}
 
 	.ink-br {
 		bottom: 24px;
 		right: clamp(20px, 4vw, 48px);
 		letter-spacing: 0.08em;
-		opacity: 0.56;
+		opacity: 0.7;
+		text-decoration: none;
 	}
 
+	.ink-br:focus-visible,
 	.ink-enter:focus-visible,
 	.ink-second:focus-visible,
 	.ink-themes button:focus-visible {
@@ -938,12 +881,13 @@ const isSplash = mode === "splash";
 
 	@media (max-width: 640px) {
 		.ink-stage {
+			padding-inline: 6vw;
 			gap: 18px;
 		}
 
 		.ink-br {
 			right: auto;
-			left: clamp(22px, 7.5vw, 128px);
+			left: clamp(20px, 7vw, 120px);
 			bottom: 20px;
 		}
 
@@ -967,7 +911,9 @@ const isSplash = mode === "splash";
 		}
 
 		.ink-br {
-			display: none;
+			bottom: 12px;
+			left: auto;
+			right: 16px;
 		}
 
 		.ink-stage {
@@ -1001,14 +947,22 @@ const isSplash = mode === "splash";
 		}
 	}
 
-	@media (max-height: 380px) {
+	@media (max-width: 400px) {
+		.ink-tl { font-size: 10px; letter-spacing: 0.12em; left: 12px; gap: 4px; }
+		.ink-tr { right: 12px; }
+		.ink-themes button { padding-inline: 7px; }
+		.ink-actions { gap: 14px; }
+		.ink-enter { padding-inline: 18px; }
+	}
+
+	@media (max-height: 380px), (max-height: 520px) and (max-width: 480px) {
 		.ink-bl {
 			display: none;
 		}
 
 		.ink-stage {
 			padding-top: 44px;
-			padding-bottom: 16px;
+			padding-bottom: 40px;
 			gap: 8px;
 		}
 
