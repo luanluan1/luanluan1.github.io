@@ -9,7 +9,7 @@ interface Props {
 
 const { mode } = Astro.props;
 const initialTheme = DEFAULT_THEME;
-const homeUrl = url("/");
+const homeUrl = `${url("/")}?from=landing`;
 const projectsUrl = url("/projects/");
 const archiveUrl = url("/archive/");
 const isSplash = mode === "splash";
@@ -194,7 +194,6 @@ const isSplash = mode === "splash";
 		type RgbColor,
 	} from "@/scripts/ink-fluid";
 
-	const ENTERED_KEY = "luanluan1_entered";
 
 	interface SwupLike {
 		hooks?: {
@@ -455,16 +454,7 @@ const isSplash = mode === "splash";
 
 		activeTeardown = teardown;
 
-		function markEntered() {
-			try {
-				sessionStorage.setItem(ENTERED_KEY, "1");
-			} catch {
-				// ignore storage errors
-			}
-		}
-
 		function dismissSplash(immediate = false, restoreFocus = true) {
-			markEntered();
 			if (!isSplash) return;
 			if (immediate) {
 				delete document.documentElement.dataset.inkSplash;
@@ -514,34 +504,12 @@ const isSplash = mode === "splash";
 			{ signal },
 		);
 
-		enterTrigger?.addEventListener(
-			"click",
-			() => {
-				if (isSplash) {
-					dismissSplash(false, true);
-				} else {
-					markEntered();
-				}
-			},
-			{ signal },
-		);
-
-		for (const link of navLinks) {
-			link.addEventListener(
-				"click",
-				() => {
-					if (isSplash) {
-						dismissSplash(true, false);
-					} else {
-						markEntered();
-					}
-				},
-				{ signal },
-			);
-		}
-
-		// Ensure any Swup navigation clears splash & scroll lock cleanly
 		if (isSplash) {
+			enterTrigger?.addEventListener("click", () => dismissSplash(), { signal });
+			for (const link of navLinks) {
+				link.addEventListener("click", () => dismissSplash(true, false), { signal });
+			}
+
 			const bindSwupGuard = () => {
 				const swup = getSwup();
 				if (swup?.hooks && !detachSwupHook && !cleanedUp) {
@@ -566,7 +534,7 @@ const isSplash = mode === "splash";
 		);
 	}
 
-	// Re-mount cleanly after BFCache restore or Swup first-visit splash trigger
+	// Re-mount cleanly after BFCache restore
 	const globalWindow = window as Window & { __inkGlobalListenersBound?: boolean };
 	if (!globalWindow.__inkGlobalListenersBound) {
 		globalWindow.__inkGlobalListenersBound = true;
@@ -578,9 +546,6 @@ const isSplash = mode === "splash";
 				activeTeardown?.();
 				initInkLanding();
 			}
-		});
-		window.addEventListener("luanluan1:open-splash", () => {
-			initInkLanding();
 		});
 	}
 

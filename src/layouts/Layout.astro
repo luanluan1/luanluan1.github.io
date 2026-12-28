@@ -112,22 +112,21 @@ const siteLang = lang.replace("_", "-");
 		</style>
     <script is:inline data-swup-ignore-script>
       (function () {
-        var ENTERED_KEY = "luanluan1_entered";
         function shouldOpenSplash() {
-          try {
-            var path = window.location.pathname;
-            if (path !== "/" && path !== "/index.html") return false;
-            if (sessionStorage.getItem(ENTERED_KEY) === "1") return false;
-            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-            return true;
-          } catch (e) {
+          var page = new URL(location.href);
+          if (page.pathname !== "/" && page.pathname !== "/index.html") return false;
+          // Consume the standalone entrance link before rendering, so reload opens the splash.
+          if (page.searchParams.get("from") === "landing") {
+            page.searchParams.delete("from");
+            history.replaceState(history.state, "", page.href);
             return false;
           }
+          var navigation = performance.getEntriesByType("navigation")[0];
+          if (navigation && navigation.type === "reload") return true;
+          if (navigation && navigation.type === "back_forward") return false;
+          return !document.referrer || new URL(document.referrer).origin !== page.origin;
         }
         function fallbackDismiss() {
-          try {
-            sessionStorage.setItem(ENTERED_KEY, "1");
-          } catch (e) {}
           delete document.documentElement.dataset.inkSplash;
         }
         function armFallbackWatchdog() {
@@ -144,11 +143,6 @@ const siteLang = lang.replace("_", "-");
           document.documentElement.dataset.inkSplash = "active";
           armFallbackWatchdog();
         }
-        window.addEventListener("luanluan1:open-splash", function () {
-          if (document.documentElement.dataset.inkSplash === "active") {
-            armFallbackWatchdog();
-          }
-        });
         window.addEventListener("pageshow", function () {
           if (document.documentElement.dataset.inkSplash === "leaving") {
             delete document.documentElement.dataset.inkSplash;
@@ -1373,18 +1367,6 @@ function disableAnimation() {
 
       // 移动端 banner/全屏模式：非首页隐藏壁纸，首页恢复
       const isHome = pathsEqual(window.location.pathname, url("/"));
-      if (isHome) {
-        try {
-          const alreadyEntered = sessionStorage.getItem("luanluan1_entered") === "1";
-          const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-          if (!alreadyEntered && !reduceMotion) {
-            document.documentElement.dataset.inkSplash = "active";
-            window.dispatchEvent(new Event("luanluan1:open-splash"));
-          }
-        } catch {
-          // ignore storage errors
-        }
-      }
       const currentMode = document.documentElement.getAttribute("data-wallpaper-mode");
       const isMobileForBanner = window.innerWidth < 1024;
       const wrapper = document.getElementById("wallpaper-wrapper") as HTMLElement | null;
