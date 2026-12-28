@@ -1,17 +1,17 @@
 {
   "repository": "luanluan1/luanluan1.github.io",
   "sourceBranch": "codex/firefly-source",
-  "sourceCommit": "ea850fe9dcf7a46e828ca8ea4730e2010db3794c",
-  "generatedAt": "2026-12-28T07:29:48.155Z",
+  "sourceCommit": "e25c9f733f0eb099d0f24cb1d97128f290e33fa5",
+  "generatedAt": "2026-12-28T07:45:37.388Z",
   "hashes": {
-    "src/content/posts/codex-enterprise-agent-capabilities.md": "3407ad507c9ce99df4e44fa3b11130890f94c8e6eaf485b08be4737cb08cdb1b",
-    "src/content/posts/codex-enterprise-agent-control-plane.md": "bad1b02077b076e987016c42bd32be463214abd0eba175205c46b3626c73acd1",
-    "src/content/posts/codex-enterprise-agent-delivery.md": "d1a0b2df5e219be9e8cfcd1c346750214166f6bc552ee2979483b4a602fc1469",
-    "src/content/posts/codex-enterprise-agent-execution.md": "90f6b85ab45f94814a8c42083fff0fc1d182ce7e8cf51860413d4fcb149c7ac0",
-    "src/content/posts/codex-enterprise-agent-files.md": "ca7762210e38dfd06c944e364483f3c45302f4f8146df3cb4f49bde65b909e15",
-    "src/content/posts/codex-enterprise-agent-governance.md": "e078ed40c39b4331c7905fe83e07251614236b11727467d36c33b9efcd8816ce",
-    "src/content/posts/codex-enterprise-agent-runtime.md": "dbc4e1c9599be01aff6f9c44353fc4bdde848e9fb1e477528be28041f3546851",
-    "src/content/posts/transformer-attention-dot-product-vs-cosine.md": "88ac470630016ac0bcf4ea214031cf91245e69818f2bb8e58535e8749ac7152d",
+    "src/content/posts/codex-enterprise-agent-capabilities.md": "55421cd5fb8e1fe106f10144e5ce91e7f879f5fe50aee3279041be331ddc74d9",
+    "src/content/posts/codex-enterprise-agent-control-plane.md": "c84a89a28c45bc2f4de4509ac03b4a2f7bf85e1ee921cbc06d0372df07656515",
+    "src/content/posts/codex-enterprise-agent-delivery.md": "204ecdd5ed494328f30e483ff037e5cdcbda485f617ac066c2d86006761d5397",
+    "src/content/posts/codex-enterprise-agent-execution.md": "746063851fcf1d5cbdaca5001e644d965ed865c1ddf67276c2add928a74da8b0",
+    "src/content/posts/codex-enterprise-agent-files.md": "81b0b4145f2d9a00eaaff10fd3f2965f765769e2127d37507c67bf69599b16e5",
+    "src/content/posts/codex-enterprise-agent-governance.md": "4ea05e36380e9283f2a2c032fe3cc1860193479db94160f1611d36e0485bc418",
+    "src/content/posts/codex-enterprise-agent-runtime.md": "a91b6c73d6ca12d81019403d9a970f9a79a3357ce86136118ec498ffc57d2dd3",
+    "src/content/posts/transformer-attention-dot-product-vs-cosine.md": "48931329c2a58635ff28509bb43215ce50cbfc47cb8d522d276e27e1b7d56032",
     "src/data/projects.ts": "2ce3dee53868f92db2ef7976db0ad7d13454450aba0ef3e691472ad114dd7a3c"
   }
 }
