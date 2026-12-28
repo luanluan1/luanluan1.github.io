@@ -1,5 +1,6 @@
 ---
 import { DEFAULT_THEME, LANDING_THEMES } from "@/data/landingThemes";
+import { siteConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
 interface Props {
@@ -22,14 +23,14 @@ const isSplash = mode === "splash";
 	data-pagefind-ignore
 	role={isSplash ? "dialog" : undefined}
 	aria-modal={isSplash ? "true" : undefined}
-	aria-label="luanluan1 入口界面"
+	aria-label={`${siteConfig.title} 入口界面`}
 	style={`--ink-bg: ${initialTheme.bg}; --ink-accent: ${initialTheme.accent};`}
 >
 	<canvas class="ink-canvas" data-ink-canvas aria-hidden="true"></canvas>
 
 	<div class="ink-corner ink-tl">
 		<span class="ink-diamond" aria-hidden="true">◇</span>
-		<span>DIVERGENCE</span>
+		<span>{siteConfig.title.toUpperCase()}</span>
 	</div>
 
 	<div
@@ -176,12 +177,11 @@ const isSplash = mode === "splash";
 	}
 
 	<div class="ink-corner ink-bl">
-		<span>DIVERGENCE </span>
-		<span class="ink-val" data-ink-metric>{initialTheme.metric}</span>
+		<span>{siteConfig.subtitle}</span>
 	</div>
 
 	<a class="ink-corner ink-br" href={projectsUrl} data-ink-nav data-no-swup>
-		LUANLUAN1 · 查看项目 ↗
+		查看项目 ↗
 	</a>
 </div>
 
@@ -232,7 +232,6 @@ const isSplash = mode === "splash";
 		const titleEl = container.querySelector<HTMLElement>("[data-ink-title]");
 		const leadEl = container.querySelector<HTMLElement>("[data-ink-lead]");
 		const codeEl = container.querySelector<HTMLElement>("[data-ink-code]");
-		const metricEl = container.querySelector<HTMLElement>("[data-ink-metric]");
 		const themeButtons = Array.from(
 			container.querySelectorAll<HTMLButtonElement>("[data-theme-btn]"),
 		);
@@ -327,7 +326,6 @@ const isSplash = mode === "splash";
 			}
 			if (leadEl) leadEl.textContent = theme.lead;
 			if (codeEl) codeEl.textContent = theme.code;
-			if (metricEl) metricEl.textContent = theme.metric;
 
 			for (const btn of themeButtons) {
 				btn.setAttribute(
@@ -857,10 +855,6 @@ const isSplash = mode === "splash";
 		bottom: 24px;
 		left: clamp(20px, 7vw, 120px);
 		opacity: 0.72;
-	}
-
-	.ink-bl .ink-val {
-		font-size: 13px;
 	}
 
 	.ink-br {
