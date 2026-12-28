@@ -3,7 +3,8 @@ title: "Transformer 数学基础（一）：张量、矩阵乘法与广播"
 description: "从 PyTorch 张量的 shape、dtype、device 开始，解释 768 维向量、矩阵乘法、逐元素运算和广播之间的关系。"
 published: 2026-08-06T10:00:00+08:00
 tags: ["Transformer", "深度学习", "PyTorch", "张量", "矩阵乘法"]
-category: "模型原理"
+category: "深入大模型"
+previousCategory: "模型原理"
 comment: false
 ---
 

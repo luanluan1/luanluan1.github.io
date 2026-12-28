@@ -3,7 +3,8 @@ title: 'Codex Enterprise Agent 项目全记录（七）验证、部署与项目�
 published: 2026-10-26T09:06:00+08:00
 description: '从单测、真实运行物和浏览器测试，到人工反馈、数据库备份及隔离恢复，说明项目怎样逐步交付，哪些结果有证据，哪些仍需继续验证。'
 tags: ['Codex Enterprise Agent', '测试', '部署', '项目复盘']
-category: '项目实践'
+category: "项目全记录"
+previousCategory: '项目实践'
 comment: false
 ---
 

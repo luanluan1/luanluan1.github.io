@@ -3,7 +3,8 @@ title: "为什么 Transformer 的 Attention 使用点积，而不是余弦相似
 description: "从方向与长度的区别出发，用一个 Softmax 小例子理解缩放点积、√d_k 的作用，以及余弦注意力为什么需要考虑分数尺度。"
 published: 2026-10-26T16:50:00+08:00
 tags: ["Transformer", "Attention", "深度学习", "余弦相似度"]
-category: "模型原理"
+category: "深入大模型"
+previousCategory: "模型原理"
 comment: false
 ---
 

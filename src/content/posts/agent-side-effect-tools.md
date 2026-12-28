@@ -3,8 +3,8 @@ title: "从‘调用成功’到‘业务可靠’：Agent 的副作用工具"
 description: "当 Agent 能够退款、建单或发送通知时，超时、重试和并发会让一次简单调用变成状态管理问题。"
 published: 2026-08-04T11:00:00+08:00
 tags: ["Agent", "幂等", "状态机", "后端可靠性"]
-category: "AI 工程"
-pinned: true
+category: "Agent 工程"
+previousCategory: "AI 工程"
 comment: false
 ---
 

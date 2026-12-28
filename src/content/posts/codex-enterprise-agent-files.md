@@ -3,7 +3,8 @@ title: 'Codex Enterprise Agent 项目全记录（五）持续对话与办公文�
 published: 2026-10-26T09:04:00+08:00
 description: '一次对话如何保存原生上下文和工作文件，附件如何按轮隔离，办公材料怎样提取，报告、差异和 Excel 又怎样成为可信的交付记录。'
 tags: ['Codex Enterprise Agent', '多轮对话', '文件交付', 'Excel']
-category: '项目实践'
+category: "项目全记录"
+previousCategory: '项目实践'
 comment: false
 ---
 

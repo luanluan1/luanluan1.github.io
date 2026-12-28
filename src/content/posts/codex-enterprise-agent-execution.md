@@ -3,7 +3,8 @@ title: 'Codex Enterprise Agent 项目全记录（三）模型出口与容器执�
 published: 2026-10-26T09:02:00+08:00
 description: '固定 Codex 运行版本，在无外网容器中接入 DeepSeek，分离模型密钥与任务命令，并用实际进程和文件变化验证取消与清理。'
 tags: ['Codex Enterprise Agent', 'Docker', '模型网关', '执行环境']
-category: '项目实践'
+category: "项目全记录"
+previousCategory: '项目实践'
 comment: false
 ---
 

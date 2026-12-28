@@ -3,7 +3,8 @@ title: "DeepSeek Harness（二）Cordis 如何组织插件"
 description: "理解 Cordis 的 Plugin、Service、Context、Inject、Effect、Event 与 Scope，以及这些机制怎样支撑 Agent Preset。"
 published: 2026-08-14T16:20:00+08:00
 tags: ["DeepSeek Harness", "Cordis", "插件系统", "依赖注入", "Agent"]
-category: "AI 工程"
+category: "Agent 工程"
+previousCategory: "AI 工程"
 comment: false
 ---
 

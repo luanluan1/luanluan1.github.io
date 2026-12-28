@@ -3,7 +3,8 @@ title: "从词向量到 Self-Attention：手算一遍 Transformer 注意力"
 description: "用“我爱北京”这个小例子，把输入向量、Q/K/V、Softmax、注意力矩阵和 O(n²) 串成一条完整计算链路。"
 published: 2026-08-04T16:05:26+08:00
 tags: ["Transformer", "Attention", "QKV", "深度学习"]
-category: "模型原理"
+category: "深入大模型"
+previousCategory: "模型原理"
 comment: false
 ---
 

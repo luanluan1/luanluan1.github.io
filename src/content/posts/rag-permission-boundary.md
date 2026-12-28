@@ -3,8 +3,8 @@ title: "RAG 权限不应只留在原始文件上"
 description: "文档被切片并写入向量库后，原始文件的权限不会自动跟随。权限必须进入切片、检索和缓存的每一层。"
 published: 2026-08-04T10:50:00+08:00
 tags: ["RAG", "权限", "元数据", "缓存"]
-category: "AI 工程"
-pinned: true
+category: "知识库与 RAG"
+previousCategory: "AI 工程"
 comment: false
 ---
 

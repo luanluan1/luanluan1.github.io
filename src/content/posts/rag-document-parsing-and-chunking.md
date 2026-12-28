@@ -3,7 +3,8 @@ title: "RAG 入库先做什么，文档解析与切片的边界"
 description: "从 OCR、版面识别和表格结构恢复开始，解释 MinerU、RAGFlow DeepDoc 与 Chunk 切片策略在企业 RAG 入库中的分工。"
 published: 2026-08-17T11:30:00+08:00
 tags: ["RAG", "文档解析", "OCR", "MinerU", "RAGFlow"]
-category: "AI 工程"
+category: "知识库与 RAG"
+previousCategory: "AI 工程"
 comment: false
 ---
 

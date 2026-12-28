@@ -3,13 +3,19 @@ import type { GetStaticPaths } from "astro";
 import Pagination from "@/components/common/Pagination.astro";
 import PostPage from "@/components/layout/PostPage.astro";
 import { siteConfig } from "@/config";
+import { projectSeries } from "@/data/readingSeries";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@/utils/content-utils";
 export const getStaticPaths = (async ({ paginate }) => {
 	const allBlogPosts = await getSortedPosts();
 	// 使用配置中的文章数量
 	const pageSize = siteConfig.pagination.postsPerPage;
-	return paginate(allBlogPosts, { pageSize });
+	// Only the home feed groups chapters. Archive, search and RSS retain every post.
+	const [overview, ...chapters] = projectSeries.slugs;
+	const feed = allBlogPosts.some((post) => post.id === overview)
+		? allBlogPosts.filter((post) => !chapters.includes(post.id))
+		: allBlogPosts;
+	return paginate(feed, { pageSize });
 }) satisfies GetStaticPaths;
 // https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
 

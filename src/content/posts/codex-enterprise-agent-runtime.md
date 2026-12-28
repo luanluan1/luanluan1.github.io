@@ -3,7 +3,8 @@ title: 'Codex Enterprise Agent 项目全记录（二）任务、运行时与故�
 published: 2026-10-26T09:01:00+08:00
 description: '沿一次任务提交展开控制面、Task、Run、Runner、Lease、Thread 和 Runtime Adapter，解释幂等、事件顺序、取消与运行时失联后的处理。'
 tags: ['Codex Enterprise Agent', 'Codex', '任务管理', '故障恢复']
-category: '项目实践'
+category: "项目全记录"
+previousCategory: '项目实践'
 comment: false
 ---
 

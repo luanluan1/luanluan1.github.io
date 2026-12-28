@@ -2,9 +2,10 @@
 title: 'Codex Enterprise Agent 项目全记录（一）从需求到完整产品'
 published: 2026-10-26T09:00:00+08:00
 updated: 2026-10-26T12:00:00+08:00
-description: '这个企业 Agent 工作台究竟做成了什么。沿着员工处理材料的一次完整工作，介绍产品范围、系统组成、开发过程和七篇实现记录的阅读顺序。'
+description: '七篇专题总览。从员工提交任务开始，沿着运行与恢复、模型与容器、审批、文件交付和能力扩展，一直读到部署复盘。'
 tags: ['Codex Enterprise Agent', 'Agent', '项目复盘', '企业控制面']
-category: '项目实践'
+category: "项目全记录"
+previousCategory: '项目实践'
 comment: false
 pinned: true
 ---
@@ -14,6 +15,18 @@ Codex Enterprise Agent 是我持续迭代的一套企业 Agent 工作台。员�
 项目基于固定版本的 Codex App Server 运行 Agent，模型通过宿主网关接入。自研部分覆盖桌面工作台、业务 API、任务与执行管理，以及文件、权限和能力目录。它已经有本机可运行版本，完成过多账号验证和前批人工反馈，最新能力仍按集中清单等待使用者验证。
 
 这组记录按 2026 年 10 月 26 日的实现展开。项目当前完成的是工程试用，尚未验证生产高可用或大规模员工使用。下面先把产品和完整流程讲清楚，后续章节再进入实现。
+
+## 七篇记录分别回答什么
+
+1. **本篇总览**说明项目的目标、产品范围与开发过程。
+2. [架构与任务生命周期](/posts/codex-enterprise-agent-runtime/)沿一次提交，展开 Task、Run、Thread、租约和恢复。
+3. [模型出口与容器执行](/posts/codex-enterprise-agent-execution/)讲清 Codex 如何调用 DeepSeek、密钥放在哪里、任务怎样停止。
+4. [身份、审批与请求额度](/posts/codex-enterprise-agent-governance/)解释管理员、员工、工具请求和三层额度怎样协作。
+5. [持续对话与办公文件交付](/posts/codex-enterprise-agent-files/)展开附件、续聊、版本差异、文档提取和 Excel 结果。
+6. [Skill、MCP 与个人 Agent](/posts/codex-enterprise-agent-capabilities/)说明内部能力怎样发布、分发、组合和执行。
+7. [验证、部署与项目复盘](/posts/codex-enterprise-agent-delivery/)交代自动测试、人工反馈、实际缺陷、部署恢复和后续工作。
+
+只想了解作品，可以读完本篇，再看第七篇的完成状态。想追具体实现，沿一条流程逐篇看，会比先记住全部组件名称更容易。
 
 ## 我希望同事怎样用它
 
@@ -85,18 +98,6 @@ flowchart TB
 项目更接近带员工工作台的企业 Agent 控制面，并包含任务执行管理。它复用 Codex 的 Agent 循环和 Docker 引擎，重点实现企业业务状态与授权边界。当前没有接入 LangGraph，也没有开发自己的虚拟机或容器引擎。
 
 开发中研究过 DeepSeek Harness 的能力组合和交互方式，例如 Agent 配置、工具与 Skill 的组织，以及当前轮内的澄清交互。当前系统使用自己的控制面、Runner 和 Codex 接入，没有引入 DSH 的 Cordis 插件运行框架。这些参考需要与实际复用的组件分别说明。
-
-## 七篇记录分别回答什么
-
-1. **本篇总览**说明项目的目标、产品范围与开发过程。
-2. [架构与任务生命周期](/posts/codex-enterprise-agent-runtime/)沿一次提交，展开 Task、Run、Thread、租约和恢复。
-3. [模型出口与容器执行](/posts/codex-enterprise-agent-execution/)讲清 Codex 如何调用 DeepSeek、密钥放在哪里、任务怎样停止。
-4. [身份、审批与请求额度](/posts/codex-enterprise-agent-governance/)解释管理员、员工、工具请求和三层额度怎样协作。
-5. [持续对话与办公文件交付](/posts/codex-enterprise-agent-files/)展开附件、续聊、版本差异、文档提取和 Excel 结果。
-6. [Skill、MCP 与个人 Agent](/posts/codex-enterprise-agent-capabilities/)说明内部能力怎样发布、分发、组合和执行。
-7. [验证、部署与项目复盘](/posts/codex-enterprise-agent-delivery/)交代自动测试、人工反馈、实际缺陷、部署恢复和后续工作。
-
-只想了解作品，可以读完本篇，再看第七篇的完成状态。想追具体实现，沿一条流程逐篇看，会比先记住全部组件名称更容易。
 
 ## 当前成果应当怎样表述
 

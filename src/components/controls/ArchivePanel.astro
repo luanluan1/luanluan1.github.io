@@ -1,4 +1,5 @@
 ---
+import { readingSeries } from "@/data/readingSeries";
 import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
@@ -8,6 +9,11 @@ import { getPostUrlBySlug, url } from "@/utils/url-utils";
 // 归档列表：全量按年分组，服务端渲染。筛选（?tag=/?category=/?uncategorized）
 // 与年份折叠由客户端脚本处理——数据本身在构建期已全部就绪。
 const sortedPostsList = await getSortedPostsList();
+const postTitles = new Map(sortedPostsList.map((post) => [post.id, post.data.title]));
+const guides = readingSeries.map(({ title, slugs }) => ({
+	title,
+	chapters: slugs.filter((slug) => postTitles.has(slug)),
+})).filter(({ chapters }) => chapters.length > 0);
 
 // 严格按发布时间倒序（不受置顶影响），镜像原 Svelte 版行为
 const posts = sortedPostsList
@@ -56,6 +62,25 @@ const foldOnFilter = collapseAllButFirst;
   class="card-base px-8 py-6"
   data-fold={foldOnFilter ? "true" : "false"}
 >
+  <nav class="reading-guide mb-5" aria-label="专题阅读">
+    <h2 class="text-xl font-bold text-90 mb-3">专题阅读</h2>
+    <div class="grid gap-x-6 md:grid-cols-2 items-start">
+      {guides.map(({ title, chapters }) => (
+        <details class="border-b border-(--line-divider)">
+          <summary class="cursor-pointer py-3 text-75 font-medium hover:text-(--primary)">
+            {title} <span class="text-xs text-50 whitespace-nowrap">{chapters.length} 篇</span>
+          </summary>
+          <ol class="list-decimal pl-5 pb-3 text-sm text-75">
+            {chapters.map((slug) => (
+              <li><a class="block py-1.5 hover:text-(--primary) hover:underline" href={getPostUrlBySlug(slug)}>
+                {postTitles.get(slug)?.replace(/^Codex Enterprise Agent 项目全记录（[一二三四五六七八九十]+）/, "")}
+              </a></li>
+            ))}
+          </ol>
+        </details>
+      ))}
+    </div>
+  </nav>
   {/* 筛选头部：默认隐藏，客户端在有筛选时填充并显示 */}
   <div id="archive-filter-header" class="mb-5 hidden">
     <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -106,13 +131,14 @@ const foldOnFilter = collapseAllButFirst;
             <a
               href={getPostUrlBySlug(post.id)}
               aria-label={post.data.title}
-              class="archive-post group btn-plain block! h-10 w-full rounded-lg hover:text-[initial]"
+              class="archive-post group btn-plain block! min-h-10 py-2 w-full rounded-lg hover:text-[initial]"
               data-tags={JSON.stringify(post.data.tags || [])}
               data-category={post.data.category || ""}
+              data-previous-category={post.data.previousCategory}
             >
               <div class="flex flex-row justify-start items-center h-full">
                 {/* date */}
-                <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50">
+                <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50 whitespace-nowrap">
                   {formatDate(post.data.published)}
                 </div>
 
@@ -128,7 +154,7 @@ const foldOnFilter = collapseAllButFirst;
                 {/* post title */}
                 <div class="w-[70%] md:max-w-[65%] md:w-[65%] text-left font-bold
                             group-hover:translate-x-1 transition-all group-hover:text-(--primary)
-                            text-75 pr-8 whitespace-nowrap text-ellipsis overflow-hidden flex items-center gap-2">
+                            text-75 lg:pr-6 flex flex-col lg:flex-row items-start lg:items-center gap-1 lg:gap-2">
                   {post.data.category && (
                     <span class="shrink-0 inline-block text-xs font-medium px-1.5 py-0.5 rounded-sm
                                  bg-[oklch(0.95_0.025_var(--hue))] dark:bg-[oklch(0.25_0.025_var(--hue))]
@@ -137,7 +163,7 @@ const foldOnFilter = collapseAllButFirst;
                       {post.data.category}
                     </span>
                   )}
-                  <span class="truncate">{post.data.title}</span>
+                  <span class="min-w-0 break-words">{post.data.title}</span>
                 </div>
 
                 {/* tag list */}
@@ -157,6 +183,9 @@ const foldOnFilter = collapseAllButFirst;
 <style>
   archive-panel {
     display: block;
+  }
+  .archive-post[hidden] {
+    display: none !important;
   }
   .archive-arrow {
     display: inline-flex;
@@ -182,6 +211,7 @@ const foldOnFilter = collapseAllButFirst;
       const hasFilter = tags.length > 0 || categories.length > 0 || !!uncategorized;
 
       if (hasFilter) {
+        this.querySelector(".reading-guide").hidden = true;
         this.applyFilter(tags, categories, !!uncategorized);
         this.updateBannerTitle(tags, categories, !!uncategorized);
       }
@@ -214,7 +244,8 @@ const foldOnFilter = collapseAllButFirst;
             match = match && rowTags.some((t) => tags.includes(t));
           }
           if (categories.length > 0) {
-            match = match && !!rowCategory && categories.includes(rowCategory);
+            match = match && (categories.includes(rowCategory) ||
+              categories.includes(row.dataset.previousCategory));
           }
           if (uncategorized) {
             match = match && !rowCategory;

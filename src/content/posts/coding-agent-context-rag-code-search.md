@@ -4,7 +4,8 @@ description: "拆开 Agent 的上下文层，说明 RAG 与 Embedding 的成本�
 published: 2026-08-14T10:30:00+08:00
 updated: 2026-08-17T11:30:00+08:00
 tags: ["Agent", "RAG", "Embedding", "代码检索", "LSP"]
-category: "AI 工程"
+category: "Agent 工程"
+previousCategory: "AI 工程"
 comment: false
 ---
 

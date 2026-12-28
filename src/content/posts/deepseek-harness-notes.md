@@ -3,7 +3,8 @@ title: "DeepSeek Harness 学习笔记"
 description: "从 Agent Preset 进入 DeepSeek Harness，再沿着 Cordis、会话、工具执行链和工作流逐层理解这套 Agent 运行系统。"
 published: 2026-08-14T16:30:00+08:00
 tags: ["DeepSeek Harness", "Agent", "Cordis", "Agent Preset", "AI 工程"]
-category: "AI 工程"
+category: "Agent 工程"
+previousCategory: "AI 工程"
 comment: false
 ---
 

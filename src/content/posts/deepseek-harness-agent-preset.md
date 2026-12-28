@@ -3,7 +3,8 @@ title: "DeepSeek Harness（一）Agent Preset 如何组装一个 Agent"
 description: "通过一个纯网页检索 Agent，解释 DeepSeek Harness 的宿主层、Agent Preset，以及模型可见能力怎样按会话组装。"
 published: 2026-08-14T16:10:00+08:00
 tags: ["DeepSeek Harness", "Agent Preset", "Skill", "Workflow", "Agent"]
-category: "AI 工程"
+category: "Agent 工程"
+previousCategory: "AI 工程"
 comment: false
 ---
 

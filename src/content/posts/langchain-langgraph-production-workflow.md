@@ -3,7 +3,8 @@ title: "LangChain 与 LangGraph：从调用组件到控制业务流程"
 description: "固定 Pipeline、状态图、人工确认、失败补偿和上下文记忆分别解决什么问题，以及它们如何组合。"
 published: 2026-08-04T10:40:00+08:00
 tags: ["LangChain", "LangGraph", "工作流", "状态管理"]
-category: "AI 工程"
+category: "Agent 工程"
+previousCategory: "AI 工程"
 comment: false
 ---
 

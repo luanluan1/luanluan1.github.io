@@ -3,7 +3,8 @@ title: 'Codex Enterprise Agent 项目全记录（六）Skill、MCP 与个人 Age
 published: 2026-10-26T09:05:00+08:00
 description: '内部工作说明怎样发布为不可变 Skill 版本，管理员怎样发现和分发 HTTPS MCP，员工又怎样组合个人 Agent，以及远程调用结果丢失后的处理。'
 tags: ['Codex Enterprise Agent', 'Skill', 'MCP', '个人 Agent']
-category: '项目实践'
+category: "项目全记录"
+previousCategory: '项目实践'
 comment: false
 ---
 

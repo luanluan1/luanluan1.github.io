@@ -3,7 +3,8 @@ title: "RAG 检索与重排，从海选到答案"
 description: "从 BM25、Sparse Vector 和 Dense Vector 的召回，到 RRF、Reranker 与 LLM 的分工，串起企业 RAG 的生产检索流程。"
 published: 2026-08-17T10:30:00+08:00
 tags: ["RAG", "BM25", "向量检索", "Reranker", "LLM"]
-category: "AI 工程"
+category: "知识库与 RAG"
+previousCategory: "AI 工程"
 comment: false
 ---
 

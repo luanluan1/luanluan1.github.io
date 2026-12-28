@@ -3,7 +3,8 @@ title: 'Codex Enterprise Agent 项目全记录（四）身份、审批与模型�
 published: 2026-10-26T09:03:00+08:00
 description: '从真实 OIDC 登录进入组织授权，再展开成员撤权、工具审批、版本并发和三层模型请求配额，说明治理规则如何落实到运行中的任务。'
 tags: ['Codex Enterprise Agent', 'OIDC', '审批', '权限', '配额']
-category: '项目实践'
+category: "项目全记录"
+previousCategory: '项目实践'
 comment: false
 ---
 

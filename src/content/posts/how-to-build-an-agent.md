@@ -4,7 +4,8 @@ description: "从任务边界、上下文、模型、工具、状态、安全和
 published: 2026-08-14T10:40:00+08:00
 updated: 2026-08-17T11:30:00+08:00
 tags: ["Agent", "Codex", "Claude Code", "架构", "AI 工程"]
-category: "AI 工程"
+category: "Agent 工程"
+previousCategory: "AI 工程"
 pinned: true
 comment: false
 ---

@@ -3,7 +3,8 @@ title: "从训练集到 QLoRA：微调入门概念串起来"
 description: "训练集、验证集、Loss、梯度、Batch、梯度累积、LoRA 和 QLoRA 分别位于训练流程的哪一层。"
 published: 2026-08-04T10:20:00+08:00
 tags: ["微调", "LoRA", "QLoRA", "模型训练"]
-category: "模型训练"
+category: "模型实验室"
+previousCategory: "模型训练"
 comment: false
 ---
 

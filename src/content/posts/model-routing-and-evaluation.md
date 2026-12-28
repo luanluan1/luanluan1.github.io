@@ -3,7 +3,8 @@ title: "小模型先走、大模型兜底：路由之前先建立评测"
 description: "模型路由不能只依赖模型自报信心。应从业务风险出发，建立节点指标、升级条件和可观测记录。"
 published: 2026-08-04T10:30:00+08:00
 tags: ["模型路由", "评测", "可观测性", "Agent"]
-category: "AI 工程"
+category: "模型实验室"
+previousCategory: "AI 工程"
 comment: false
 ---
 

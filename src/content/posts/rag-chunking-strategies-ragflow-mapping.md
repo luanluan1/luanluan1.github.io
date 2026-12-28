@@ -3,7 +3,9 @@ title: "RAG 切片怎么选，RAGFlow 模板背后的实现"
 description: "从固定长度、标题层级、条款、表格行到父子块，梳理常见 RAG 切片方法，并映射到 RAGFlow 的内置模板。"
 published: 2026-08-17T12:30:00+08:00
 tags: ["RAG", "切片", "RAGFlow", "知识库", "检索评测"]
-category: "AI 工程"
+category: "知识库与 RAG"
+previousCategory: "AI 工程"
+pinned: true
 comment: false
 ---
 

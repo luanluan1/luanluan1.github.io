@@ -4,7 +4,9 @@ published: 2026-09-11T09:00:00+08:00
 description: '用 RTX 5090 完成 Qwen2.5-7B 到 0.5B 的回答蒸馏。474 道配对训练题、两组 LoRA 和 200 道固定测试，教师回答组得到 45% 正确率，高于原始解答组的 35%，却仍未超过原始学生。记录训练过程、评分修正，以及总分背后的逐题变化。'
 image: '/assets/images/distillation/cover.png'
 tags: ['知识蒸馏', 'LoRA', 'Qwen', '模型评测', 'vLLM']
-category: 'AI 工程'
+category: "模型实验室"
+previousCategory: 'AI 工程'
+pinned: true
 comment: false
 ---
 

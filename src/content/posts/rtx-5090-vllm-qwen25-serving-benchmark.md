@@ -3,7 +3,9 @@ title: 'RTX 5090 实战 vLLM：为什么 4 并发吞吐接近单并发的 4 倍�
 description: '单卡部署 Qwen2.5-7B-Instruct，比较 1、4、8 路客户端并发：吞吐从 101 增至 406 tok/s 后趋于平台，首 token 延迟却升至 1.25 秒。'
 published: 2026-09-10T09:00:00+08:00
 tags: ['vLLM', 'Qwen', '模型部署', '性能测试', '推理服务']
-category: 'AI 工程'
+category: "模型实验室"
+previousCategory: 'AI 工程'
+pinned: true
 comment: false
 ---
 
