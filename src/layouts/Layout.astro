@@ -8,6 +8,7 @@ import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
 import MusicManager from "@components/features/MusicManager.astro";
 import SakuraEffect from "@components/features/SakuraEffect.astro";
+import InkLandingStage from "@components/landing/InkLandingStage.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
 
 import {
@@ -109,6 +110,105 @@ const siteLang = lang.replace("_", "-");
     <style is:inline>
 			@layer properties, theme, base, components, utilities;
 		</style>
+    <script is:inline data-swup-ignore-script>
+      (function () {
+        var ENTERED_KEY = "luanluan1_entered";
+        function shouldOpenSplash() {
+          try {
+            var path = window.location.pathname;
+            if (path !== "/" && path !== "/index.html") return false;
+            if (sessionStorage.getItem(ENTERED_KEY) === "1") return false;
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+        function fallbackDismiss() {
+          try {
+            sessionStorage.setItem(ENTERED_KEY, "1");
+          } catch (e) {}
+          delete document.documentElement.dataset.inkSplash;
+        }
+        function armFallbackWatchdog() {
+          window.setTimeout(function () {
+            var root = document.getElementById("ink-entry-splash");
+            if (root && root.dataset.inkReady !== "1" && document.documentElement.dataset.inkSplash === "active") {
+              root.classList.add("ink-no-gl");
+              var enterBtn = root.querySelector("[data-ink-enter]");
+              if (enterBtn && enterBtn.focus) enterBtn.focus({ preventScroll: true });
+            }
+          }, 2500);
+        }
+        if (shouldOpenSplash()) {
+          document.documentElement.dataset.inkSplash = "active";
+          armFallbackWatchdog();
+        }
+        window.addEventListener("luanluan1:open-splash", function () {
+          if (document.documentElement.dataset.inkSplash === "active") {
+            armFallbackWatchdog();
+          }
+        });
+        window.addEventListener("pageshow", function () {
+          if (document.documentElement.dataset.inkSplash === "leaving") {
+            delete document.documentElement.dataset.inkSplash;
+          }
+        });
+        window.addEventListener("popstate", function () {
+          var root = document.getElementById("ink-entry-splash");
+          if (document.documentElement.dataset.inkSplash && (!root || root.dataset.inkReady !== "1")) {
+            delete document.documentElement.dataset.inkSplash;
+          }
+        });
+        // Failsafe: if the external fluid bundle fails to load, keep enter/nav/Esc/Tab working
+        document.addEventListener("click", function (e) {
+          if (document.documentElement.dataset.inkSplash !== "active") return;
+          var root = document.getElementById("ink-entry-splash");
+          if (!root || root.dataset.inkReady === "1") return;
+          var target = e.target;
+          if (target && target.closest && target.closest("[data-ink-enter], [data-ink-nav]")) {
+            fallbackDismiss();
+          }
+        });
+        window.addEventListener("keydown", function (e) {
+          if (document.documentElement.dataset.inkSplash !== "active") return;
+          var root = document.getElementById("ink-entry-splash");
+          if (!root || root.dataset.inkReady === "1") return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            fallbackDismiss();
+            return;
+          }
+          if (e.key === "Tab") {
+            var items = root.querySelectorAll("a[href], button:not([disabled])");
+            if (!items.length) return;
+            var first = items[0];
+            var last = items[items.length - 1];
+            if (e.shiftKey) {
+              if (document.activeElement === first || !root.contains(document.activeElement)) {
+                e.preventDefault();
+                last.focus();
+              }
+            } else if (document.activeElement === last || !root.contains(document.activeElement)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
+        function bindFallbackSwupGuard() {
+          if (window.swup && window.swup.hooks) {
+            window.swup.hooks.on("visit:start", function () {
+              var root = document.getElementById("ink-entry-splash");
+              if (document.documentElement.dataset.inkSplash && (!root || root.dataset.inkReady !== "1")) {
+                fallbackDismiss();
+              }
+            });
+          }
+        }
+        bindFallbackSwupGuard();
+        document.addEventListener("swup:enable", bindFallbackSwupGuard, { once: true });
+      })();
+    </script>
     {analyticsConfig?.googleAnalyticsId && (
             <GoogleAnalytics analyticsId={analyticsConfig.googleAnalyticsId} />
     )}
@@ -610,6 +710,7 @@ const siteLang = lang.replace("_", "-");
     {(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar) && (
       <MusicManager />
     )}
+    <InkLandingStage mode="splash" />
     <slot />
 
 
@@ -1272,6 +1373,18 @@ function disableAnimation() {
 
       // 移动端 banner/全屏模式：非首页隐藏壁纸，首页恢复
       const isHome = pathsEqual(window.location.pathname, url("/"));
+      if (isHome) {
+        try {
+          const alreadyEntered = sessionStorage.getItem("luanluan1_entered") === "1";
+          const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+          if (!alreadyEntered && !reduceMotion) {
+            document.documentElement.dataset.inkSplash = "active";
+            window.dispatchEvent(new Event("luanluan1:open-splash"));
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
       const currentMode = document.documentElement.getAttribute("data-wallpaper-mode");
       const isMobileForBanner = window.innerWidth < 1024;
       const wrapper = document.getElementById("wallpaper-wrapper") as HTMLElement | null;

@@ -37,6 +37,10 @@ node scripts/deployment-manifest.mjs
 
 ## 本次内容与验证范围
 
+### 2026-12-28：新增交互式流体入口界面（`/landing/` 与首页首次访问开屏）
+
+新增原创 WebGL2 Navier-Stokes 流体引擎 `src/scripts/ink-fluid.ts`、4 套个人品牌配色主题 `src/data/landingThemes.ts`（翡翠暗夜、琥珀微光、宣纸水墨、午夜霓虹）及 `mix-blend-mode: difference` 反相入口舞台 `src/components/landing/InkLandingStage.astro`。保留 `/` 原博客首页与全部既有路由不变：新增独立全屏入口页 `/landing/`（并在导航栏添加带 `data-no-swup` 的「入口」链接），同时在 `/` 上提供基于 `sessionStorage` 的首次访问平滑开屏（支持 `Esc` 跳过、关闭后释放 WebGL 资源，尊重 `prefers-reduced-motion` 并保留无 WebGL 降级背景）。
+
 ### 2026-12-28：新增近期项目介绍（BrandPulse / MiniCode / Governest）
 
 在 `src/data/projects.ts` 新增 3 个近期项目卡片（`13` BrandPulse、`12` MiniCode、`11` Governest），公开路径为 `/projects/#brandpulse`、`/projects/#minicode-coding-agent` 与 `/projects/#governest-ai-app-governance`。BrandPulse 附上公开演示页封面 `public/assets/images/projects/brandpulse-cover.jpg` 与在线演示链接，不公开私有仓库地址、内部凭据或客户明细。

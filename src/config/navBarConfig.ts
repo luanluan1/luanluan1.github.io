@@ -11,6 +11,12 @@ export const navBarSearchConfig: NavBarSearchConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		{
+			name: "入口",
+			url: "/landing/",
+			noSwup: true,
+			icon: "material-symbols:auto-awesome-outline-rounded",
+		},
+		{
 			name: "主页",
 			url: "/",
 			icon: "material-symbols:home",

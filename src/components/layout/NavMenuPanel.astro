@@ -54,6 +54,7 @@ const processedLinks = Astro.props.links;
                     hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active) transition
                 "
                    target={link.external ? "_blank" : null}
+                   data-no-swup={link.noSwup ? "" : undefined}
                 >
                     <div class="flex items-center transition text-black/75 dark:text-white/75 font-bold group-hover:text-(--primary) group-active:text-(--primary)">
 						{link.icon && <Icon is:inline name={link.icon} class="text-[1.1rem] mr-2" />}

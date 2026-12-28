@@ -1,0 +1,1023 @@
+---
+import { LANDING_THEMES } from "@/data/landingThemes";
+import { url } from "@/utils/url-utils";
+
+interface Props {
+	mode: "page" | "splash";
+}
+
+const { mode } = Astro.props;
+const initialTheme = LANDING_THEMES[0];
+const homeUrl = url("/");
+const projectsUrl = url("/projects/");
+const archiveUrl = url("/archive/");
+const isSplash = mode === "splash";
+---
+
+<div
+	id={isSplash ? "ink-entry-splash" : "ink-entry-page"}
+	class:list={["ink-entry", `ink-entry--${mode}`]}
+	data-ink-entry={mode}
+	data-theme-id={initialTheme.id}
+	data-pagefind-ignore
+	role={isSplash ? "dialog" : undefined}
+	aria-modal={isSplash ? "true" : undefined}
+	aria-label="luanluan1 入口界面"
+	style={`--ink-bg: ${initialTheme.bg}; --ink-accent: ${initialTheme.accent};`}
+>
+	<canvas class="ink-canvas" data-ink-canvas aria-hidden="true"></canvas>
+
+	<div class="ink-corner ink-tl">
+		<span class="ink-diamond" aria-hidden="true">◇</span>
+		<span>LUANLUAN1</span>
+	</div>
+
+	<div
+		class="ink-corner ink-tr ink-themes"
+		data-ink-themes
+		role="group"
+		aria-label="入口配色主题"
+	>
+		{
+			LANDING_THEMES.map((theme, index) => (
+				<button
+					type="button"
+					data-theme-btn={theme.id}
+					title={theme.name}
+					aria-label={`切换到${theme.name}配色`}
+					aria-pressed={index === 0 ? "true" : "false"}
+				>
+					{theme.shortLabel}
+				</button>
+			))
+		}
+	</div>
+
+	{
+		mode === "page" ? (
+			<main class="ink-stage">
+				<p class="ink-eyebrow">
+					<i aria-hidden="true"></i>
+					<span data-ink-code>{initialTheme.code}</span>
+				</p>
+				<h1 class="ink-heading" data-ink-title>
+					{initialTheme.titlePrimary}<br />
+					<span>{initialTheme.titleAccent}</span>{initialTheme.titleSuffix}
+				</h1>
+				<p class="ink-lead" data-ink-lead>{initialTheme.lead}</p>
+
+				<div class="ink-actions">
+					<a
+						class="ink-enter"
+						href={homeUrl}
+						data-ink-enter
+						data-no-swup
+					>
+						<span>进入博客</span>
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M7 7h10v10" />
+							<path d="M7 17 17 7" />
+						</svg>
+					</a>
+
+					<a
+						class="ink-second"
+						href={projectsUrl}
+						data-ink-nav
+						data-no-swup
+					>
+						<span>查看项目</span>
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+
+					<a
+						class="ink-second"
+						href={archiveUrl}
+						data-ink-nav
+						data-no-swup
+					>
+						<span>读读文章</span>
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+				</div>
+			</main>
+		) : (
+			<div class="ink-stage">
+				<p class="ink-eyebrow">
+					<i aria-hidden="true"></i>
+					<span data-ink-code>{initialTheme.code}</span>
+				</p>
+				<h2 class="ink-heading" data-ink-title>
+					{initialTheme.titlePrimary}<br />
+					<span>{initialTheme.titleAccent}</span>{initialTheme.titleSuffix}
+				</h2>
+				<p class="ink-lead" data-ink-lead>{initialTheme.lead}</p>
+
+				<div class="ink-actions">
+					<button
+						type="button"
+						class="ink-enter"
+						data-ink-enter
+					>
+						<span>进入博客</span>
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M7 7h10v10" />
+							<path d="M7 17 17 7" />
+						</svg>
+					</button>
+
+					<a
+						class="ink-second"
+						href={projectsUrl}
+						data-ink-nav
+					>
+						<span>查看项目</span>
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+
+					<a
+						class="ink-second"
+						href={archiveUrl}
+						data-ink-nav
+					>
+						<span>读读文章</span>
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		)
+	}
+
+	<div class="ink-corner ink-bl">
+		<span>CZC · </span>
+		<span class="ink-val" data-ink-metric>{initialTheme.metric}</span>
+	</div>
+
+	<div class="ink-corner ink-br" aria-hidden="true">
+		滑动或点击画布 · 右上角切换配色
+	</div>
+</div>
+
+<script>
+	import { LANDING_THEMES, type LandingTheme } from "@/data/landingThemes";
+	import {
+		createInkFluid,
+		hexToRgb,
+		type InkFluidController,
+		type RgbColor,
+	} from "@/scripts/ink-fluid";
+
+	const ENTERED_KEY = "luanluan1_entered";
+	const THEME_KEY = "luanluan1_ink_theme";
+
+	interface SwupLike {
+		hooks?: {
+			on: (event: string, cb: () => void) => () => void;
+		};
+	}
+
+	function getSwup(): SwupLike | undefined {
+		return (window as Window & { swup?: SwupLike }).swup;
+	}
+
+	let activeTeardown: (() => void) | null = null;
+
+	function initInkLanding() {
+		const rawContainer = document.querySelector<HTMLElement>("[data-ink-entry]");
+		if (!rawContainer || rawContainer.dataset.inkBound === "1") return;
+		const container: HTMLElement = rawContainer;
+
+		const mode = container.dataset.inkEntry;
+		const isSplash = mode === "splash";
+
+		// In splash mode, only mount WebGL when splash is active
+		if (isSplash && document.documentElement.dataset.inkSplash !== "active") {
+			return;
+		}
+
+		container.dataset.inkBound = "1";
+		container.dataset.inkReady = "1";
+		container.classList.remove("ink-no-gl");
+
+		const ac = new AbortController();
+		const { signal } = ac;
+
+		const canvas = container.querySelector<HTMLCanvasElement>("[data-ink-canvas]");
+		const titleEl = container.querySelector<HTMLElement>("[data-ink-title]");
+		const leadEl = container.querySelector<HTMLElement>("[data-ink-lead]");
+		const codeEl = container.querySelector<HTMLElement>("[data-ink-code]");
+		const metricEl = container.querySelector<HTMLElement>("[data-ink-metric]");
+		const themeButtons = Array.from(
+			container.querySelectorAll<HTMLButtonElement>("[data-theme-btn]"),
+		);
+		const enterTrigger = container.querySelector<HTMLElement>("[data-ink-enter]");
+		const navLinks = Array.from(
+			container.querySelectorAll<HTMLAnchorElement>("[data-ink-nav]"),
+		);
+
+		// Isolate background siblings while modal splash is active
+		const mutedSiblings: Array<{
+			el: HTMLElement;
+			prevInert: boolean;
+			prevAriaHidden: string | null;
+		}> = [];
+		const previousFocus =
+			document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null;
+
+		function lockBackground() {
+			if (!isSplash) return;
+			for (const child of Array.from(document.body.children)) {
+				if (child === container || !(child instanceof HTMLElement)) continue;
+				mutedSiblings.push({
+					el: child,
+					prevInert: child.inert,
+					prevAriaHidden: child.getAttribute("aria-hidden"),
+				});
+				child.inert = true;
+				child.setAttribute("aria-hidden", "true");
+			}
+			enterTrigger?.focus({ preventScroll: true });
+		}
+
+		function unlockBackground(restoreFocus: boolean) {
+			while (mutedSiblings.length > 0) {
+				const item = mutedSiblings.pop();
+				if (!item) continue;
+				item.el.inert = item.prevInert;
+				if (item.prevAriaHidden === null) {
+					item.el.removeAttribute("aria-hidden");
+				} else {
+					item.el.setAttribute("aria-hidden", item.prevAriaHidden);
+				}
+			}
+			if (restoreFocus && previousFocus && previousFocus.isConnected) {
+				previousFocus.focus({ preventScroll: true });
+			}
+		}
+
+		lockBackground();
+
+		let fluid: InkFluidController | null = null;
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+
+		if (canvas && !reduceMotion) {
+			try {
+				fluid = createInkFluid(canvas, {
+					onContextLost: () => {
+						container.classList.add("ink-no-gl");
+					},
+				});
+			} catch (err) {
+				console.warn("Ink fluid initialization failed:", err);
+			}
+		}
+
+		if (!fluid) {
+			container.classList.add("ink-no-gl");
+		}
+
+		let currentTheme: LandingTheme = LANDING_THEMES[0];
+		let currentInks: RgbColor[] = [];
+
+		function pickInitialTheme(): LandingTheme {
+			let prevId: string | null = null;
+			try {
+				prevId = localStorage.getItem(THEME_KEY);
+			} catch {
+				// ignore storage errors
+			}
+			const pool = LANDING_THEMES.filter((item) => item.id !== prevId);
+			const list = pool.length > 0 ? pool : LANDING_THEMES;
+			return list[Math.floor(Math.random() * list.length)];
+		}
+
+		function applyTheme(theme: LandingTheme, shouldBurst: boolean) {
+			currentTheme = theme;
+			container.dataset.themeId = theme.id;
+			container.style.setProperty("--ink-bg", theme.bg);
+			container.style.setProperty("--ink-accent", theme.accent);
+
+			try {
+				localStorage.setItem(THEME_KEY, theme.id);
+			} catch {
+				// ignore storage errors
+			}
+
+			if (titleEl) {
+				titleEl.replaceChildren();
+				titleEl.append(document.createTextNode(theme.titlePrimary));
+				titleEl.append(document.createElement("br"));
+				const accentSpan = document.createElement("span");
+				accentSpan.textContent = theme.titleAccent;
+				titleEl.append(accentSpan);
+				titleEl.append(document.createTextNode(theme.titleSuffix));
+			}
+			if (leadEl) leadEl.textContent = theme.lead;
+			if (codeEl) codeEl.textContent = theme.code;
+			if (metricEl) metricEl.textContent = theme.metric;
+
+			for (const btn of themeButtons) {
+				btn.setAttribute(
+					"aria-pressed",
+					btn.dataset.themeBtn === theme.id ? "true" : "false",
+				);
+			}
+
+			currentInks = theme.inks.map(hexToRgb);
+			if (fluid) {
+				fluid.setPalette({
+					bg: hexToRgb(theme.bg),
+					inks: currentInks,
+					lightMode: theme.lightMode,
+				});
+				if (shouldBurst) {
+					fluid.burst(
+						0.58 + Math.random() * 0.22,
+						0.4 + Math.random() * 0.22,
+						currentInks,
+					);
+				}
+			}
+		}
+
+		for (const btn of themeButtons) {
+			btn.addEventListener(
+				"click",
+				(event) => {
+					event.stopPropagation();
+					const target = LANDING_THEMES.find(
+						(item) => item.id === btn.dataset.themeBtn,
+					);
+					if (target && target.id !== currentTheme.id) {
+						applyTheme(target, true);
+					}
+				},
+				{ signal },
+			);
+		}
+
+		applyTheme(pickInitialTheme(), true);
+
+		let lastX: number | null = null;
+		let lastY: number | null = null;
+		let hueCursor = 0;
+
+		const nextInk = (): RgbColor => {
+			if (currentInks.length === 0) return [0.1, 0.75, 0.55];
+			const step = currentInks.length * 36;
+			hueCursor = (hueCursor + 1) % step;
+			return currentInks[Math.floor(hueCursor / 36) % currentInks.length];
+		};
+
+		container.addEventListener(
+			"pointermove",
+			(event: PointerEvent) => {
+				if (!fluid) return;
+				const x = event.clientX / Math.max(window.innerWidth, 1);
+				const y = 1 - event.clientY / Math.max(window.innerHeight, 1);
+				if (lastX !== null && lastY !== null) {
+					const dx = x - lastX;
+					const dy = y - lastY;
+					if (Math.abs(dx) + Math.abs(dy) > 0.0005) {
+						fluid.move(x, y, dx, dy, nextInk());
+					}
+				}
+				lastX = x;
+				lastY = y;
+			},
+			{ signal },
+		);
+
+		container.addEventListener(
+			"pointerdown",
+			(event: PointerEvent) => {
+				if (!fluid) return;
+				const target = event.target as HTMLElement | null;
+				if (target?.closest("a, button")) return;
+				const x = event.clientX / Math.max(window.innerWidth, 1);
+				const y = 1 - event.clientY / Math.max(window.innerHeight, 1);
+				const shuffled = [...currentInks].sort(() => Math.random() - 0.5);
+				fluid.burst(x, y, shuffled);
+			},
+			{ signal },
+		);
+
+		container.addEventListener(
+			"pointerleave",
+			() => {
+				lastX = null;
+				lastY = null;
+			},
+			{ signal },
+		);
+
+		let cleanedUp = false;
+		let leaveTimer = 0;
+		let detachSwupHook: (() => void) | null = null;
+
+		function teardown(restoreFocus = false) {
+			if (cleanedUp) return;
+			cleanedUp = true;
+			if (leaveTimer !== 0) {
+				window.clearTimeout(leaveTimer);
+				leaveTimer = 0;
+			}
+			if (isSplash && document.documentElement.dataset.inkSplash === "leaving") {
+				delete document.documentElement.dataset.inkSplash;
+			}
+			ac.abort();
+			if (detachSwupHook) {
+				detachSwupHook();
+				detachSwupHook = null;
+			}
+			unlockBackground(restoreFocus);
+			delete container.dataset.inkBound;
+			delete container.dataset.inkReady;
+			if (fluid) {
+				fluid.destroy();
+				fluid = null;
+			}
+			if (activeTeardown === teardown) {
+				activeTeardown = null;
+			}
+		}
+
+		activeTeardown = teardown;
+
+		function markEntered() {
+			try {
+				sessionStorage.setItem(ENTERED_KEY, "1");
+			} catch {
+				// ignore storage errors
+			}
+		}
+
+		function dismissSplash(immediate = false, restoreFocus = true) {
+			markEntered();
+			if (!isSplash) return;
+			if (immediate) {
+				delete document.documentElement.dataset.inkSplash;
+				teardown(restoreFocus);
+				return;
+			}
+			if (document.documentElement.dataset.inkSplash === "leaving") return;
+			document.documentElement.dataset.inkSplash = "leaving";
+			leaveTimer = window.setTimeout(() => {
+				leaveTimer = 0;
+				delete document.documentElement.dataset.inkSplash;
+				teardown(restoreFocus);
+			}, 420);
+		}
+
+		// Keyboard navigation: Escape to dismiss splash + Tab focus trap inside modal
+		window.addEventListener(
+			"keydown",
+			(event: KeyboardEvent) => {
+				if (!isSplash) return;
+				if (event.key === "Escape") {
+					event.preventDefault();
+					dismissSplash(false, true);
+					return;
+				}
+				if (event.key === "Tab") {
+					const focusables = Array.from(
+						container.querySelectorAll<HTMLElement>(
+							'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+						),
+					);
+					if (focusables.length === 0) return;
+					const first = focusables[0];
+					const last = focusables[focusables.length - 1];
+					const active = document.activeElement;
+					if (event.shiftKey) {
+						if (active === first || !container.contains(active)) {
+							event.preventDefault();
+							last.focus();
+						}
+					} else if (active === last || !container.contains(active)) {
+						event.preventDefault();
+						first.focus();
+					}
+				}
+			},
+			{ signal },
+		);
+
+		enterTrigger?.addEventListener(
+			"click",
+			() => {
+				if (isSplash) {
+					dismissSplash(false, true);
+				} else {
+					markEntered();
+				}
+			},
+			{ signal },
+		);
+
+		for (const link of navLinks) {
+			link.addEventListener(
+				"click",
+				() => {
+					if (isSplash) {
+						dismissSplash(true, false);
+					} else {
+						markEntered();
+					}
+				},
+				{ signal },
+			);
+		}
+
+		// Ensure any Swup navigation clears splash & scroll lock cleanly
+		if (isSplash) {
+			const bindSwupGuard = () => {
+				const swup = getSwup();
+				if (swup?.hooks && !detachSwupHook && !cleanedUp) {
+					detachSwupHook = swup.hooks.on("visit:start", () => {
+						dismissSplash(true, false);
+					});
+				}
+			};
+			bindSwupGuard();
+			document.addEventListener("swup:enable", bindSwupGuard, {
+				once: true,
+				signal,
+			});
+		}
+
+		window.addEventListener(
+			"pagehide",
+			() => {
+				teardown(false);
+			},
+			{ once: true, signal },
+		);
+	}
+
+	// Re-mount cleanly after BFCache restore or Swup first-visit splash trigger
+	const globalWindow = window as Window & { __inkGlobalListenersBound?: boolean };
+	if (!globalWindow.__inkGlobalListenersBound) {
+		globalWindow.__inkGlobalListenersBound = true;
+		window.addEventListener("pageshow", (event: PageTransitionEvent) => {
+			if (document.documentElement.dataset.inkSplash === "leaving") {
+				delete document.documentElement.dataset.inkSplash;
+			}
+			if (event.persisted) {
+				activeTeardown?.();
+				initInkLanding();
+			}
+		});
+		window.addEventListener("luanluan1:open-splash", () => {
+			initInkLanding();
+		});
+	}
+
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", initInkLanding, { once: true });
+	} else {
+		initInkLanding();
+	}
+</script>
+
+<style is:global>
+	/* Splash visibility controlled before first paint via html[data-ink-splash] */
+	.ink-entry--splash {
+		display: none;
+	}
+
+	html[data-ink-splash="active"],
+	html[data-ink-splash="leaving"] {
+		overflow: hidden !important;
+	}
+
+	html[data-ink-splash="active"] .ink-entry--splash,
+	html[data-ink-splash="leaving"] .ink-entry--splash {
+		display: block;
+		z-index: 9999;
+		opacity: 1;
+		transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	html[data-ink-splash="leaving"] .ink-entry--splash {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.ink-entry {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		background: var(--ink-bg, #070d0b);
+		touch-action: none;
+		user-select: none;
+		font-family:
+			"Inter",
+			"PingFang SC",
+			"Microsoft YaHei",
+			system-ui,
+			-apple-system,
+			sans-serif;
+	}
+
+	.ink-canvas {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
+
+	.ink-no-gl .ink-canvas {
+		display: none;
+	}
+
+	.ink-no-gl {
+		background:
+			radial-gradient(
+				78% 60% at 68% 45%,
+				color-mix(in srgb, var(--ink-accent, #10b981) 34%, transparent),
+				transparent 70%
+			),
+			radial-gradient(
+				55% 45% at 24% 72%,
+				color-mix(in srgb, var(--ink-accent, #10b981) 20%, transparent),
+				transparent 68%
+			),
+			var(--ink-bg, #070d0b);
+	}
+
+	/* White foreground with difference blend auto-inverts cleanly against dark or light fluid */
+	.ink-stage,
+	.ink-corner {
+		mix-blend-mode: difference;
+		color: #ffffff;
+	}
+
+	.ink-stage {
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 64px clamp(22px, 7.5vw, 128px);
+		gap: 24px;
+	}
+
+	.ink-stage a,
+	.ink-stage button {
+		pointer-events: auto;
+	}
+
+	.ink-eyebrow {
+		margin: 0;
+		font: 500 11px / 1.2 "JetBrains Mono", Consolas, ui-monospace, monospace;
+		letter-spacing: 0.28em;
+		opacity: 0.78;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.ink-eyebrow i {
+		display: inline-block;
+		width: 28px;
+		height: 1px;
+		background: #ffffff;
+	}
+
+	.ink-stage .ink-heading {
+		margin: 0;
+		font-size: clamp(32px, 6vw, 76px);
+		line-height: 1.14;
+		font-weight: 300;
+		letter-spacing: 0.02em;
+		color: #ffffff;
+	}
+
+	.ink-stage .ink-heading span {
+		font-weight: 600;
+	}
+
+	.ink-lead {
+		margin: 0;
+		opacity: 0.78;
+		font-size: clamp(14px, 1.4vw, 16px);
+		line-height: 1.7;
+		letter-spacing: 0.08em;
+		max-width: 34em;
+	}
+
+	.ink-actions {
+		display: flex;
+		align-items: center;
+		gap: 22px;
+		margin-top: 8px;
+		flex-wrap: wrap;
+	}
+
+	.ink-enter {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 13px 28px;
+		border: 0;
+		background: #ffffff;
+		color: #000000;
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			letter-spacing 0.28s ease,
+			transform 0.25s ease;
+	}
+
+	.ink-enter:hover {
+		letter-spacing: 0.2em;
+	}
+
+	.ink-enter svg {
+		transition: transform 0.28s ease;
+	}
+
+	.ink-enter:hover svg {
+		transform: translate(2px, -2px);
+	}
+
+	.ink-second {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: #ffffff;
+		font-size: 14px;
+		letter-spacing: 0.1em;
+		text-decoration: none;
+		opacity: 0.8;
+		transition:
+			opacity 0.22s ease,
+			transform 0.22s ease;
+	}
+
+	.ink-second:hover {
+		opacity: 1;
+	}
+
+	.ink-second:hover svg {
+		transform: translateX(3px);
+	}
+
+	.ink-second svg {
+		transition: transform 0.22s ease;
+	}
+
+	.ink-corner {
+		position: fixed;
+		font: 500 11px / 1.6 "JetBrains Mono", Consolas, ui-monospace, monospace;
+		letter-spacing: 0.2em;
+	}
+
+	.ink-tl {
+		top: 24px;
+		left: clamp(22px, 7.5vw, 128px);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.3em;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.ink-diamond {
+		font-size: 14px;
+	}
+
+	.ink-tr {
+		top: 18px;
+		right: clamp(20px, 4vw, 48px);
+	}
+
+	.ink-themes {
+		display: inline-flex;
+		border: 1px solid #ffffff;
+	}
+
+	.ink-themes button {
+		appearance: none;
+		background: transparent;
+		border: 0;
+		color: #ffffff;
+		opacity: 0.65;
+		padding: 6px 11px;
+		font: 600 11px / 1 "JetBrains Mono", Consolas, ui-monospace, monospace;
+		letter-spacing: 0.14em;
+		cursor: pointer;
+		transition:
+			opacity 0.2s ease,
+			background-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.ink-themes button + button {
+		border-left: 1px solid #ffffff;
+	}
+
+	.ink-themes button:hover {
+		opacity: 1;
+	}
+
+	.ink-themes button[aria-pressed="true"] {
+		background: #ffffff;
+		color: #000000;
+		opacity: 1;
+	}
+
+	.ink-bl {
+		bottom: 24px;
+		left: clamp(22px, 7.5vw, 128px);
+		opacity: 0.72;
+	}
+
+	.ink-bl .ink-val {
+		font-size: 12px;
+	}
+
+	.ink-br {
+		bottom: 24px;
+		right: clamp(20px, 4vw, 48px);
+		letter-spacing: 0.08em;
+		opacity: 0.56;
+	}
+
+	.ink-enter:focus-visible,
+	.ink-second:focus-visible,
+	.ink-themes button:focus-visible {
+		outline: 2px solid #ffffff;
+		outline-offset: 4px;
+	}
+
+	@media (max-width: 640px) {
+		.ink-stage {
+			gap: 18px;
+		}
+
+		.ink-br {
+			right: auto;
+			left: clamp(22px, 7.5vw, 128px);
+			bottom: 20px;
+		}
+
+		.ink-bl {
+			bottom: 44px;
+		}
+	}
+
+	/* Short / mobile landscape viewports: prevent top/bottom HUD from colliding with stage copy */
+	@media (max-height: 520px) {
+		.ink-tl {
+			top: 14px;
+		}
+
+		.ink-tr {
+			top: 10px;
+		}
+
+		.ink-bl {
+			bottom: 12px;
+		}
+
+		.ink-br {
+			display: none;
+		}
+
+		.ink-stage {
+			padding-top: 52px;
+			padding-bottom: 40px;
+			gap: 12px;
+		}
+
+		.ink-stage .ink-heading {
+			font-size: clamp(24px, 7.2vh, 42px);
+			line-height: 1.12;
+		}
+
+		.ink-lead {
+			font-size: 13px;
+			line-height: 1.5;
+		}
+
+		.ink-actions {
+			margin-top: 2px;
+			gap: 16px;
+		}
+
+		.ink-enter {
+			padding: 9px 20px;
+			font-size: 13px;
+		}
+
+		.ink-second {
+			font-size: 13px;
+		}
+	}
+
+	@media (max-height: 380px) {
+		.ink-bl {
+			display: none;
+		}
+
+		.ink-stage {
+			padding-top: 44px;
+			padding-bottom: 16px;
+			gap: 8px;
+		}
+
+		.ink-eyebrow {
+			font-size: 10px;
+		}
+
+		.ink-stage .ink-heading {
+			font-size: clamp(22px, 7.6vh, 34px);
+		}
+	}
+</style>
