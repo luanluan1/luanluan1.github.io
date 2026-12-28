@@ -1,8 +1,8 @@
 {
   "repository": "luanluan1/luanluan1.github.io",
   "sourceBranch": "codex/firefly-source",
-  "sourceCommit": "81cd2b3591b0180f0f0ee3103bff16d251753c7e",
-  "generatedAt": "2026-10-26T09:02:13.032Z",
+  "sourceCommit": "db4456225fca5f475c5a4cd790245c1510e9bcef",
+  "generatedAt": "2026-12-28T06:17:12.290Z",
   "hashes": {
     "src/content/posts/codex-enterprise-agent-capabilities.md": "3407ad507c9ce99df4e44fa3b11130890f94c8e6eaf485b08be4737cb08cdb1b",
     "src/content/posts/codex-enterprise-agent-control-plane.md": "bad1b02077b076e987016c42bd32be463214abd0eba175205c46b3626c73acd1",
@@ -12,6 +12,6 @@
     "src/content/posts/codex-enterprise-agent-governance.md": "e078ed40c39b4331c7905fe83e07251614236b11727467d36c33b9efcd8816ce",
     "src/content/posts/codex-enterprise-agent-runtime.md": "dbc4e1c9599be01aff6f9c44353fc4bdde848e9fb1e477528be28041f3546851",
     "src/content/posts/transformer-attention-dot-product-vs-cosine.md": "88ac470630016ac0bcf4ea214031cf91245e69818f2bb8e58535e8749ac7152d",
-    "src/data/projects.ts": "53c7e52d70576d210e7e0bb5ed5c7f805da42d3c62c8a0c64ff43f568c6d979d"
+    "src/data/projects.ts": "2ce3dee53868f92db2ef7976db0ad7d13454450aba0ef3e691472ad114dd7a3c"
   }
 }
