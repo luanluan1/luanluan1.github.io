@@ -37,6 +37,10 @@ node scripts/deployment-manifest.mjs
 
 ## 本次内容与验证范围
 
+### 2026-12-28：新增近期项目介绍（BrandPulse / MiniCode / Governest）
+
+在 `src/data/projects.ts` 新增 3 个近期项目卡片（`13` BrandPulse、`12` MiniCode、`11` Governest），公开路径为 `/projects/#brandpulse`、`/projects/#minicode-coding-agent` 与 `/projects/#governest-ai-app-governance`。BrandPulse 附上公开演示页封面 `public/assets/images/projects/brandpulse-cover.jpg` 与在线演示链接，不公开私有仓库地址、内部凭据或客户明细。
+
 ### 2026-10-26：Attention 点积与余弦相似度
 
 新增 `src/content/posts/transformer-attention-dot-product-vs-cosine.md`，公开路径为 `/posts/transformer-attention-dot-product-vs-cosine/`。沿用“模型原理”分类与现有 KaTeX 渲染，保留原稿的四节结构，补充分数尺度、归一化注意力与论文参考资料。发布清单增加该文章的源码哈希，并确认对应页面已构建。

@@ -25,6 +25,86 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		number: "13",
+		slug: "brandpulse",
+		kind: "自主项目 / 全栈开发",
+		title: "BrandPulse 品牌舆情与电商口碑监测平台",
+		shortDescription:
+			"面向品牌与运营团队的 7×24 舆情、声量（SOV）与电商口碑监测平台，串联采集、预算强控、情感分析、三端告警与客户独立交付。",
+		context:
+			"一次性舆情研报难以支撑日常运维与及时止损，团队需要一套低成本、可自托管的持续监测闭环，在控制多平台 API 成本的同时保障看板数据口径真实可核验。",
+		work: "基于 FastAPI、PostgreSQL 16、React 与 ECharts 实现多客户内部工作台与独立客户大屏，覆盖社媒、电商评价与新闻社区的定时采集、噪音过滤、人工改标即时联动、竞品声量对比、电商商品与追评追踪，以及每日情报简报和飞书、钉钉、企业微信三端告警。",
+		highlight:
+			"设计日/月双预算桶原子预留、DECIMAL(20,10) 核算、Idempotency-Key 防重扣与四级熔断冷却机制；基于首次发现时间触发告警并保留京东/淘宝追评版本历史以识别高星隐蔽差评，支持企业独立库与前端交付及零 API Key 的 Demo 模式。",
+		stack: [
+			"Python",
+			"FastAPI",
+			"PostgreSQL 16",
+			"React",
+			"TypeScript",
+			"ECharts",
+			"Docker",
+		],
+		links: [
+			{
+				label: "在线观看产品演示",
+				href: "https://luanluan1.github.io/BrandPulse-Preview/",
+			},
+		],
+		images: [
+			{
+				src: "/assets/images/projects/brandpulse-cover.jpg",
+				alt: "BrandPulse 品牌舆情与电商口碑监测平台封面",
+				caption: "多渠道品牌舆情与电商口碑监测方案",
+			},
+		],
+	},
+	{
+		number: "12",
+		slug: "minicode-coding-agent",
+		kind: "自主项目 / Agent 工程",
+		title: "MiniCode · 零依赖 Coding Agent 与对照评测",
+		shortDescription:
+			"仅用 Python 3.12+ 标准库从零实现可检查的 Coding Agent（已迭代至 0.4），配套离线回放、并发修改保护与同模型对照实验。",
+		context:
+			"主流 Coding Agent 黑盒封装较重，难直观拆解工具协议、上下文预算、审批恢复与交付验证对真实改码效果的影响，需要一套极简、可观测、可复现的实验底座。",
+		work: "零运行时依赖实现推理循环、文本 JSON 与原生 Function Calling 双协议、精确文件编辑、上下文字节预算与会话持久化恢复；迭代至 0.4，陆续补齐多文件读取、并发文件修改冲突拦截、可选 --verify 交付前项目检查、独立只读审查（review）及离线压测与回放脚本。",
+		highlight:
+			"文件写入前核对已读版本并原子替换，拦截过期 write/edit 保护并发修改；围绕同一模型开展与 Codex CLI、Claude Code 的对照评测及 0.3 版本同模型对照实验（10 道新题、5 组工作流、100 份答卷）与反例复核，如实记录未达采用门槛的实验结论，并生成可离线核对原文与最终改动的交互报告。",
+		stack: [
+			"Python 3.12",
+			"Stdlib Only",
+			"Function Calling",
+			"Coding Agent",
+			"Benchmark",
+		],
+		links: [],
+	},
+	{
+		number: "11",
+		slug: "governest-ai-app-governance",
+		kind: "自主项目 / 平台架构",
+		title: "Governest 企业级 AI 应用治理平台",
+		shortDescription:
+			"面向企业内部 AI 自主开发（Vibe Coding）的全生命周期治理平台，打通数据分级接入、自动沙箱与受控生产发布。",
+		context:
+			"员工使用 AI 编程工具快速搭建内部应用时，容易出现本地 IDE 外传高敏明细、自建脚本绕过审批与权限失控等影子 IT 风险，需要兼顾开发效率与企业安全边界。",
+		work: "以 Python 3.12 Monorepo 与 Next.js 构建控制面、Web 门户、独立构建执行器、受限 Deployer Agent、Workload STS 与 FastMCP 数据连接器；整合 Gitea、Casdoor、ContextForge、Trivy、OAuth2 Proxy、Traefik 与 gVisor，实现本地低敏开发、免审批测试沙箱与双审批同镜像 Digest 生产晋级的快慢双通道，并补齐 3 节点生产加固部署包与 Restic S3 容灾手册。",
+		highlight:
+			"摒弃高特权双控制面方案，由控制面签发带 Ed25519 签名、单调 generation 与不可变 SHA-256 Digest 的发布清单，经 mTLS 下发至轻量化 Deployer Agent 使用 Ed25519 公钥验签并以 tmpfs 注入密钥；数据层执行四级密级隔离、双身份鉴权与 API 预算限流。",
+		stack: [
+			"Python",
+			"FastAPI",
+			"Next.js",
+			"PostgreSQL 16",
+			"Docker",
+			"gVisor",
+			"Traefik",
+			"FastMCP",
+		],
+		links: [],
+	},
+	{
 		number: "10",
 		slug: "codex-enterprise-agent",
 		kind: "自主项目 / 内部试用",
